@@ -1,0 +1,34 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 20,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "local",
+            "displayName": "MSPM0G3507 Local Debug",
+            "inherits": "Debug",
+            "cacheVariables": {
+                "MSPM0_SDK_DIR": "D:/tools/ti/mspm0_sdk_2_09_00_01",
+                "OPENOCD_EXE": "D:/STM32_Tools/xpack-openocd/xpack-openocd-0.12.0-7/bin/openocd.exe",
+                "OPENOCD_SCRIPTS_DIR": "D:/STM32_Tools/xpack-openocd/xpack-openocd-0.12.0-7/openocd/scripts"
+            }
+        },
+        {
+            "name": "local-g3519",
+            "displayName": "MSPM0G3519 Local Debug",
+            "inherits": "G3519-Debug",
+            "cacheVariables": {
+                "MSPM0_SDK_DIR": "D:/tools/ti/mspm0_sdk_2_09_00_01",
+                "OPENOCD_EXE": "D:/STM32_Tools/xpack-openocd/xpack-openocd-0.12.0-7/bin/openocd.exe",
+                "OPENOCD_SCRIPTS_DIR": "D:/STM32_Tools/xpack-openocd/xpack-openocd-0.12.0-7/openocd/scripts"
+            }
+        }
+    ],
+    "buildPresets": [
+        {"name": "local", "configurePreset": "local"},
+        {"name": "local-g3519", "configurePreset": "local-g3519"}
+    ]
+}

@@ -1,0 +1,64 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: Configure G3507 Debug",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "local"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build G3507 Debug",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "local"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$gcc",
+            "group": {"kind": "build", "isDefault": true}
+        },
+        {
+            "label": "CMake: Configure G3519 Debug",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--preset", "local-g3519"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake: Build G3519 Debug",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "local-g3519"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "Test: Run Host Tests",
+            "type": "process",
+            "command": "pwsh",
+            "args": ["-NoProfile", "-File", "tests/run_host_tests.ps1"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": []
+        },
+        {
+            "label": "OpenOCD: Flash G3507 (CMSIS-DAP)",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "local", "--target", "flash"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "dependsOn": ["CMake: Build G3507 Debug"],
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "OpenOCD: Flash G3519 (CMSIS-DAP)",
+            "type": "process",
+            "command": "cmake",
+            "args": ["--build", "--preset", "local-g3519", "--target", "flash"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "dependsOn": ["CMake: Build G3519 Debug"],
+            "problemMatcher": "$gcc"
+        }
+    ]
+}

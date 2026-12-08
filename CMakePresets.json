@@ -1,0 +1,95 @@
+﻿{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 20,
+        "patch": 0
+    },
+    "configurePresets": [
+        {
+            "name": "Debug",
+            "displayName": "MSPM0G3507 Debug (Bare-Metal)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build/Debug",
+            "cacheVariables": {
+                "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/cmake/arm-none-eabi-gcc.cmake",
+                "MSPM0_DEVICE": "MSPM0G3507",
+                "CMAKE_BUILD_TYPE": "Debug",
+                "ROBOT_BUILD_MODE": "DEBUG"
+            }
+        },
+        {
+            "name": "Release",
+            "displayName": "MSPM0G3507 Release (Bare-Metal)",
+            "inherits": "Debug",
+            "binaryDir": "${sourceDir}/build/Release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "Competition",
+            "displayName": "MSPM0G3507 Competition",
+            "inherits": "Release",
+            "binaryDir": "${sourceDir}/build/Competition",
+            "cacheVariables": {
+                "ROBOT_BUILD_MODE": "COMPETITION"
+            }
+        },
+        {
+            "name": "Bench",
+            "displayName": "MSPM0G3507 Hardware Bench Test",
+            "inherits": "Debug",
+            "binaryDir": "${sourceDir}/build/Bench",
+            "cacheVariables": {
+                "ROBOT_DEBUG_PROFILE": "BENCH"
+            }
+        },
+        {
+            "name": "G3519-Debug",
+            "displayName": "MSPM0G3519 Debug (Bare-Metal)",
+            "inherits": "Debug",
+            "binaryDir": "${sourceDir}/build/G3519-Debug",
+            "cacheVariables": {
+                "MSPM0_DEVICE": "MSPM0G3519"
+            }
+        },
+        {
+            "name": "G3519-Release",
+            "displayName": "MSPM0G3519 Release (Bare-Metal)",
+            "inherits": "G3519-Debug",
+            "binaryDir": "${sourceDir}/build/G3519-Release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
+        },
+        {
+            "name": "G3519-Competition",
+            "displayName": "MSPM0G3519 Competition",
+            "inherits": "G3519-Release",
+            "binaryDir": "${sourceDir}/build/G3519-Competition",
+            "cacheVariables": {
+                "ROBOT_BUILD_MODE": "COMPETITION"
+            }
+        },
+        {
+            "name": "G3519-Bench",
+            "displayName": "MSPM0G3519 Hardware Bench Test",
+            "inherits": "G3519-Debug",
+            "binaryDir": "${sourceDir}/build/G3519-Bench",
+            "cacheVariables": {
+                "ROBOT_DEBUG_PROFILE": "BENCH"
+            }
+        }
+    ],
+    "buildPresets": [
+        {"name": "Debug", "configurePreset": "Debug"},
+        {"name": "Release", "configurePreset": "Release"},
+        {"name": "Competition", "configurePreset": "Competition"},
+        {"name": "Bench", "configurePreset": "Bench"},
+        {"name": "G3519-Debug", "configurePreset": "G3519-Debug"},
+        {"name": "G3519-Release", "configurePreset": "G3519-Release"},
+        {"name": "G3519-Competition", "configurePreset": "G3519-Competition"},
+        {"name": "G3519-Bench", "configurePreset": "G3519-Bench"}
+    ]
+}
