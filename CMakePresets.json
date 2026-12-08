@@ -83,13 +83,13 @@
         }
     ],
     "buildPresets": [
-        {"name": "Debug", "configurePreset": "Debug"},
-        {"name": "Release", "configurePreset": "Release"},
-        {"name": "Competition", "configurePreset": "Competition"},
-        {"name": "Bench", "configurePreset": "Bench"},
-        {"name": "G3519-Debug", "configurePreset": "G3519-Debug"},
-        {"name": "G3519-Release", "configurePreset": "G3519-Release"},
-        {"name": "G3519-Competition", "configurePreset": "G3519-Competition"},
-        {"name": "G3519-Bench", "configurePreset": "G3519-Bench"}
+        {"name": "Debug", "configurePreset": "Debug", "jobs": 0},
+        {"name": "Release", "configurePreset": "Release", "jobs": 0},
+        {"name": "Competition", "configurePreset": "Competition", "jobs": 0},
+        {"name": "Bench", "configurePreset": "Bench", "jobs": 0},
+        {"name": "G3519-Debug", "configurePreset": "G3519-Debug", "jobs": 0},
+        {"name": "G3519-Release", "configurePreset": "G3519-Release", "jobs": 0},
+        {"name": "G3519-Competition", "configurePreset": "G3519-Competition", "jobs": 0},
+        {"name": "G3519-Bench", "configurePreset": "G3519-Bench", "jobs": 0}
     ]
 }

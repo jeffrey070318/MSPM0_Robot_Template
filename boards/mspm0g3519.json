@@ -7,7 +7,7 @@
     "UART3": { "inst": "UART7", "tx": "PB15", "rx": "PA22", "baud": 115200, "role": "vision" }
   },
   "i2c": {
-    "OLED_I2C": { "inst": "I2C0", "scl": "PA31", "sda": "PA28", "speed_hz": 100000, "pull_up": true,  "role": "oled" },
+    "OLED_I2C": { "inst": "I2C0", "scl": "PA31", "sda": "PA28", "speed_hz": 400000, "pull_up": true,  "role": "oled" },
     "MPU_I2C":  { "inst": "I2C1", "scl": "PB2",  "sda": "PB3",  "speed_hz": 400000, "pull_up": false, "role": "imu" }
   },
   "pwm": {
